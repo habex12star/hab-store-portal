@@ -1,0 +1,716 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b42">
+<title>Publisher Dashboard | HAB STORE</title>
+
+<style>
+:root {
+  --navy: #071b42;
+  --blue: #1769e0;
+  --light: #f3f6fb;
+  --white: #ffffff;
+  --text: #17243a;
+  --muted: #718096;
+  --border: #e2e8f0;
+  --green: #168653;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #6ba8ff;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 35px auto;
+}
+
+.welcome {
+  margin-bottom: 25px;
+}
+
+.welcome h1 {
+  font-size: 29px;
+  margin-bottom: 8px;
+}
+
+.welcome p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.overview {
+  background: white;
+  padding: 23px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.overview h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  height: 9px;
+  background: #e8edf5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0 9px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 25%;
+  background: var(--blue);
+  transition: width .3s;
+}
+
+.progress-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.section-heading {
+  margin-bottom: 17px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+  margin-bottom: 25px;
+}
+
+.step-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 17px 13px;
+  border-radius: 11px;
+  text-align: left;
+  min-height: 130px;
+}
+
+.step-card.active {
+  border: 2px solid var(--blue);
+}
+
+.step-card.completed {
+  border-color: var(--green);
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #eaf1ff;
+  color: var(--blue);
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.step-card h3 {
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.step-card p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.step-card.locked {
+  opacity: .55;
+  background: #f8fafc;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 26px;
+  margin-bottom: 25px;
+}
+
+.panel h2 {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.panel > p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 23px;
+}
+
+.form-group {
+  margin-bottom: 19px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: white;
+  color: var(--text);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid #a9c9ff;
+  border-color: var(--blue);
+}
+
+textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--blue);
+  color: white;
+}
+
+.primary:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: #edf2f8;
+  color: var(--navy);
+}
+
+.message {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.success {
+  color: var(--green);
+}
+
+.error {
+  color: #c0392b;
+}
+
+.locked-message {
+  background: #f3f6fb;
+  padding: 17px;
+  border-radius: 9px;
+  color: #53647a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width: 750px) {
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .welcome h1 {
+    font-size: 24px;
+  }
+}
+
+@media(max-width: 420px) {
+  .container {
+    width: 92%;
+  }
+
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .panel {
+    padding: 19px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">HAB <span>STORE</span></div>
+  <a href="index.html">← Publisher Home</a>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h1>Publisher Dashboard</h1>
+    <p>Manage your applications and prepare them for publication on HAB STORE.</p>
+  </section>
+
+  <section class="overview">
+    <h2>Publishing progress</h2>
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">
+      Step 1 of 4 — App Identity
+    </div>
+  </section>
+
+  <section class="section-heading">
+    <h2>App publishing process</h2>
+    <p>Complete each stage in order. The next stage unlocks only when its requirements are met.</p>
+  </section>
+
+  <section class="steps">
+
+    <div class="step-card active" id="card1">
+      <div class="step-number">1</div>
+      <h3>App Identity</h3>
+      <p>Enter your app name and publisher display name.</p>
+    </div>
+
+    <div class="step-card locked" id="card2">
+      <div class="step-number">2</div>
+      <h3>App Information</h3>
+      <p>Provide app details and upload required files.</p>
+    </div>
+
+    <div class="step-card locked" id="card3">
+      <div class="step-number">3</div>
+      <h3>Security Scan</h3>
+      <p>Complete the required internal security checks.</p>
+    </div>
+
+    <div class="step-card locked" id="card4">
+      <div class="step-number">4</div>
+      <h3>Publication</h3>
+      <p>Choose your release method and publish.</p>
+    </div>
+
+  </section>
+
+  <!-- STEP 1 -->
+
+  <section class="panel" id="step1">
+    <h2>Step 1: App Identity</h2>
+    <p>Start by identifying your application and the publisher responsible for it. Both fields are required.</p>
+
+    <form id="identityForm">
+
+      <div class="form-group">
+        <label for="appName">Application name</label>
+        <input
+          type="text"
+          id="appName"
+          maxlength="100"
+          placeholder="Enter your application name"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="publisherName">Publisher display name</label>
+        <input
+          type="text"
+          id="publisherName"
+          maxlength="80"
+          placeholder="Enter your publisher name"
+          required
+        >
+        <div class="hint">This is the name displayed to HAB STORE users.</div>
+      </div>
+
+      <button class="primary" type="submit">
+        Save and continue
+      </button>
+
+      <div class="message" id="identityMessage" aria-live="polite"></div>
+
+    </form>
+  </section>
+
+  <!-- STEP 2 -->
+
+  <section class="panel hidden" id="step2">
+    <h2>Step 2: App Information</h2>
+    <p>Provide the application information required for publishing.</p>
+
+    <form id="informationForm">
+
+      <div class="form-group">
+        <label for="packageName">Android package name</label>
+        <input id="packageName" placeholder="com.example.application" required>
+      </div>
+
+      <div class="form-group">
+        <label for="shortDescription">Short description</label>
+        <textarea id="shortDescription" maxlength="180" placeholder="Briefly describe your application" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="fullDescription">Full description</label>
+        <textarea id="fullDescription" placeholder="Describe your application and its features" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Application category</label>
+        <select id="category" required>
+          <option value="">Select a category</option>
+          <option>Education</option>
+          <option>Productivity</option>
+          <option>Entertainment</option>
+          <option>Games</option>
+          <option>Business</option>
+          <option>Communication</option>
+          <option>Tools</option>
+          <option>Health and Fitness</option>
+          <option>Finance</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="versionName">Version name</label>
+        <input id="versionName" placeholder="1.0.0" required>
+      </div>
+
+      <div class="form-group">
+        <label for="versionCode">Version code</label>
+        <input id="versionCode" type="number" min="1" placeholder="1" required>
+      </div>
+
+      <div class="form-group">
+        <label for="minimumAndroid">Minimum Android version</label>
+        <input id="minimumAndroid" placeholder="Example: Android 8.0" required>
+      </div>
+
+      <div class="form-group">
+        <label for="privacyUrl">Privacy policy URL</label>
+        <input id="privacyUrl" type="url" placeholder="https://example.com/privacy" required>
+      </div>
+
+      <div class="form-group">
+        <label for="supportEmail">Support email</label>
+        <input id="supportEmail" type="email" placeholder="support@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="websiteUrl">Application website (optional)</label>
+        <input id="websiteUrl" type="url" placeholder="https://example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="ageRating">Age rating</label>
+        <select id="ageRating" required>
+          <option value="">Select an age rating</option>
+          <option>Everyone</option>
+          <option>Teen</option>
+          <option>Mature</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="dataSafety">Data safety declaration</label>
+        <textarea id="dataSafety" placeholder="Describe the data your app collects, uses and shares." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="permissions">Permissions declaration</label>
+        <textarea id="permissions" placeholder="Explain the Android permissions your app requires and why." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="apkFile">Application APK</label>
+        <input id="apkFile" type="file" accept=".apk" required>
+        <div class="hint">The actual upload will be handled through the secure publishing service.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="artworkFile">App icon and artwork</label>
+        <input id="artworkFile" type="file" accept="image/*" required>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="secondary" id="backToOne">Back</button>
+        <button type="submit" class="primary">Complete information</button>
+      </div>
+
+      <div class="message" id="informationMessage" aria-live="polite"></div>
+
+    </form>
+  </section>
+
+  <!-- STEP 3 -->
+
+  <section class="panel hidden" id="step3">
+    <h2>Step 3: Internal Security Scan</h2>
+    <p>Your application must pass the required security checks before publication can proceed.</p>
+
+    <div class="locked-message" id="scanStatus">
+      Your application information has been submitted in this interface. A verified security scan is required before Step 4 can unlock.
+    </div>
+
+    <div class="message">
+      A scan result must come from the HAB STORE security service. This page cannot declare an application safe by itself.
+    </div>
+
+    <div class="actions">
+      <button type="button" class="secondary" id="backToTwo">Back</button>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+
+  <section class="panel hidden" id="step4">
+    <h2>Step 4: Publication</h2>
+    <p>After a successful security scan, review your release information and choose how your application should be published.</p>
+
+    <div class="locked-message" id="publishStatus">
+      Publication is locked until the HAB STORE security service confirms that your application has passed its scan.
+    </div>
+
+    <div class="form-group" style="margin-top:20px">
+      <label for="releaseType">Release method</label>
+      <select id="releaseType" disabled>
+        <option value="">Select release method</option>
+        <option value="immediate">Publish immediately</option>
+        <option value="scheduled">Schedule publication</option>
+      </select>
+    </div>
+
+    <div class="form-group hidden" id="scheduleGroup">
+      <label for="releaseDate">Scheduled release date</label>
+      <input type="datetime-local" id="releaseDate" disabled>
+    </div>
+
+    <button type="button" class="primary" id="publishButton" disabled>
+      Review and publish
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  © HAB STORE. All rights reserved.
+</footer>
+
+<script>
+const completed = {
+  1: false,
+  2: false,
+  3: false,
+  4: false
+};
+
+let currentStep = 1;
+
+const stepSections = [
+  document.getElementById("step1"),
+  document.getElementById("step2"),
+  document.getElementById("step3"),
+  document.getElementById("step4")
+];
+
+function showStep(number) {
+  if (number > 1 && !completed[number - 1]) {
+    return;
+  }
+
+  currentStep = number;
+
+  stepSections.forEach((section, index) => {
+    section.classList.toggle("hidden", index + 1 !== number);
+  });
+
+  for (let i = 1; i <= 4; i++) {
+    const card = document.getElementById("card" + i);
+    card.classList.toggle("active", i === number);
+    card.classList.toggle("completed", completed[i]);
+    card.classList.toggle("locked", i > 1 && !completed[i - 1]);
+  }
+
+  const progress = completed[4] ? 100 :
+    completed[3] ? 75 :
+    completed[2] ? 50 :
+    completed[1] ? 25 : 0;
+
+  document.getElementById("progressBar").style.width =
+    Math.max(25, progress) + "%";
+
+  document.getElementById("progressLabel").textContent =
+    "Step " + number + " of 4 — " +
+    ["App Identity", "App Information", "Security Scan", "Publication"][number - 1];
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Step 1 validation
+document.getElementById("identityForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const appName = document.getElementById("appName").value.trim();
+  const publisherName = document.getElementById("publisherName").value.trim();
+  const message = document.getElementById("identityMessage");
+
+  if (!appName || !publisherName) {
+    message.className = "message error";
+    message.textContent = "Both fields must be completed before continuing.";
+    return;
+  }
+
+  completed[1] = true;
+
+  document.getElementById("card1").classList.add("completed");
+  document.getElementById("card2").classList.remove("locked");
+
+  message.className = "message success";
+  message.textContent = "App identity details validated.";
+
+  showStep(2);
+});
+
+// Step 2 validation
+document.getElementById("informationForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  if (!completed[1]) {
+    showStep(1);
+    return;
+  }
+
+  const packageName = document.getElementById("packageName").value.trim();
+  const packagePattern = /^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/;
+
+  if (!packagePattern.test(packageName)) {
+    const message = document.getElementById("informationMessage");
+    message.className = "message error";
+    message.textContent = "Enter a valid Android package name.";
+    return;
+  }
+
+  const message = document.getElementById("informationMessage");
+
+  message.className = "message success";
+  message.textContent = "The information fields have been completed. Secure file upload and server validation are still required before the security scan.";
+
+  completed[2] = false;
+
+  document.getElementById("card3").classList.add("locked");
+  document.getElementById("scanStatus").textContent =
+    "Application information entered. Step 3 remains locked until the publishing service securely receives and validates the application files.";
+
+  setTimeout(() => showStep(3), 900);
+});
+
+document.getElementById("backToOne").addEventListener("click", () => showStep(1));
+document.getElementById("backToTwo").addEventListener("click", () => showStep(2));
+
+document.getElementById("releaseType").addEventListener("change", function() {
+  const scheduled = this.value === "scheduled";
+  document.getElementById("scheduleGroup").classList.toggle("hidden", !scheduled);
+});
+
+// Step 3 and Step 4 intentionally cannot be marked passed by this page.
+// Only a verified result from the backend security service may unlock them.
+
+showStep(1);
+</script>
+
+</body>
+</html>
