@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b42">
+<title>Verify Email | HAB STORE</title>
+
+<style>
+:root {
+  --navy: #071b42;
+  --blue: #1769e0;
+  --light: #f3f6fb;
+  --text: #18243a;
+  --muted: #68758a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--text);
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 22px 7%;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+main {
+  width: 92%;
+  max-width: 480px;
+  margin: 65px auto;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px 25px;
+  box-shadow: 0 8px 30px rgba(7,27,66,.08);
+  text-align: center;
+}
+
+.symbol {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #e8f1ff;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+}
+
+h1 {
+  color: var(--navy);
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin-top: 18px;
+  border: 1px solid #cbd4e2;
+  border-radius: 9px;
+  font-size: 17px;
+  text-align: center;
+  letter-spacing: 5px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--blue);
+}
+
+button {
+  width: 100%;
+  border: none;
+  border-radius: 9px;
+  background: var(--blue);
+  color: white;
+  padding: 15px;
+  margin-top: 18px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.message {
+  display: none;
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff4e5;
+  color: #805000;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.links {
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">HAB STORE</div>
+</header>
+
+<main>
+  <section class="card">
+
+    <div class="symbol">✉</div>
+
+    <h1>Verify your email</h1>
+
+    <p>
+      Email verification helps protect your publisher
+      account and confirms that you control the email
+      address used during registration.
+    </p>
+
+    <form id="verificationForm">
+      <input
+        type="text"
+        id="verificationCode"
+        placeholder="Verification code"
+        maxlength="6"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        required
+      >
+
+      <button type="submit" id="verifyButton">
+        Verify Email
+      </button>
+    </form>
+
+    <div class="message" id="message" role="status">
+      Email verification is not connected yet.
+      Your code has not been submitted or verified.
+    </div>
+
+    <div class="links">
+      <a href="login.html">Return to Publisher Sign In</a>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  © 2027 HAB STORE. All rights reserved.
+</footer>
+
+<script>
+document.getElementById("verificationForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const code = document.getElementById("verificationCode").value;
+  const message = document.getElementById("message");
+
+  if (!/^[0-9]{6}$/.test(code)) {
+    message.textContent = "Enter a valid 6-digit verification code.";
+    message.style.display = "block";
+    return;
+  }
+
+  message.textContent =
+    "The verification service is not connected. Your code has not been submitted or verified.";
+
+  message.style.display = "block";
+});
+</script>
+
+</body>
+</html>
