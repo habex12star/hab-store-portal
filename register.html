@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b42">
+<title>Publisher Registration | HAB STORE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#17243a;min-height:100vh}
+header{background:#071b42;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:#6ba8ff}
+header a{color:white;text-decoration:none;font-size:14px}
+.container{width:92%;max-width:600px;margin:35px auto}
+.panel{background:white;padding:28px;border:1px solid #e2e8f0;border-radius:14px}
+h1{font-size:27px;margin-bottom:9px}
+.intro{color:#718096;font-size:14px;line-height:1.6;margin-bottom:25px}
+.group{margin-bottom:18px}
+label{display:block;font-size:14px;font-weight:bold;margin-bottom:8px}
+input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+input:focus{outline:2px solid #a9c9ff;border-color:#1769e0}
+.hint{font-size:12px;color:#718096;margin-top:6px;line-height:1.5}
+.check{display:flex;gap:10px;align-items:flex-start;margin:17px 0;font-size:13px;line-height:1.6}
+.check input{width:17px;height:17px;flex-shrink:0;margin-top:2px}
+.notice{background:#f0f5ff;border-radius:8px;padding:14px;font-size:13px;line-height:1.6;margin:18px 0}
+button{width:100%;padding:14px;background:#1769e0;color:white;border:0;border-radius:8px;font-weight:bold;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.message{font-size:14px;line-height:1.5;margin-top:15px}
+.error{color:#c0392b}
+.success{color:#168653}
+.links{text-align:center;margin-top:20px;font-size:14px}
+a{color:#1769e0}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#718096;font-size:12px}
+@media(max-width:450px){.panel{padding:20px}h1{font-size:24px}}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">HAB <span>STORE</span></div>
+<a href="index.html">Publisher Home</a>
+</header>
+
+<main class="container">
+<section class="panel">
+<h1>Create a Publisher Account</h1>
+<p class="intro">Register to publish and manage your applications on HAB STORE.</p>
+
+<form id="registrationForm">
+
+<div class="group">
+<label for="fullName">Full legal name</label>
+<input id="fullName" type="text" maxlength="120" autocomplete="name" required>
+</div>
+
+<div class="group">
+<label for="displayName">Publisher display name</label>
+<input id="displayName" type="text" maxlength="80" required>
+<div class="hint">This is the publisher name displayed to HAB STORE users.</div>
+</div>
+
+<div class="group">
+<label for="email">Email address</label>
+<input id="email" type="email" autocomplete="email" required>
+</div>
+
+<div class="group">
+<label for="phone">Phone number</label>
+<input id="phone" type="tel" autocomplete="tel" required>
+</div>
+
+<div class="group">
+<label for="dob">Date of birth</label>
+<input id="dob" type="date" required>
+<div class="hint">Your date of birth is used to determine the required age-verification and guardian-consent process.</div>
+</div>
+
+<div class="group">
+<label for="password">Password</label>
+<input id="password" type="password" minlength="12" autocomplete="new-password" required>
+<div class="hint">Use at least 12 characters. Avoid reusing a password from another account.</div>
+</div>
+
+<div class="group">
+<label for="confirmPassword">Confirm password</label>
+<input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required>
+</div>
+
+<div class="notice" id="ageNotice">
+Publisher eligibility and any required guardian consent will be checked by HAB STORE before account activation.
+</div>
+
+<div class="notice">
+For applicants who require guardian consent, the account remains pending until the guardian consent process has been completed and verified. Payment and subscription arrangements must follow applicable age and provider requirements.
+</div>
+
+<label class="check">
+<input type="checkbox" id="terms" required>
+<span>I agree to the HAB STORE Terms of Service and Publisher Agreement.</span>
+</label>
+
+<label class="check">
+<input type="checkbox" id="privacy" required>
+<span>I have read and agree to the Privacy Policy.</span>
+</label>
+
+<button type="submit" id="submitButton">Create Publisher Account</button>
+
+<div class="message" id="message" aria-live="polite"></div>
+</form>
+
+<div class="links">
+Already registered? <a href="login.html">Sign in</a>
+</div>
+
+</section>
+</main>
+
+<footer>© HAB STORE. All rights reserved.</footer>
+
+<script>
+const form=document.getElementById("registrationForm");
+const dob=document.getElementById("dob");
+const ageNotice=document.getElementById("ageNotice");
+const message=document.getElementById("message");
+
+const today=new Date();
+const maximumDate=[
+today.getFullYear(),
+String(today.getMonth()+1).padStart(2,"0"),
+String(today.getDate()).padStart(2,"0")
+].join("-");
+
+dob.max=maximumDate;
+
+dob.addEventListener("change",()=>{
+if(!dob.value)return;
+const birth=new Date(dob.value+"T00:00:00");
+let age=today.getFullYear()-birth.getFullYear();
+const month=today.getMonth()-birth.getMonth();
+if(month<0||(month===0&&today.getDate()<birth.getDate()))age--;
+
+if(age<13){
+ageNotice.textContent="Publisher registration is not available below the minimum eligibility age of 13.";
+}else if(age<18){
+ageNotice.textContent="Guardian consent and age verification are required before this publisher account can be activated.";
+}else{
+ageNotice.textContent="Age verification is required before publisher account activation.";
+}
+});
+
+form.addEventListener("submit",(event)=>{
+event.preventDefault();
+
+const password=document.getElementById("password").value;
+const confirm=document.getElementById("confirmPassword").value;
+const birth=new Date(dob.value+"T00:00:00");
+
+if(!dob.value||birth>today){
+message.className="message error";
+message.textContent="Enter a valid date of birth.";
+return;
+}
+
+let age=today.getFullYear()-birth.getFullYear();
+const month=today.getMonth()-birth.getMonth();
+if(month<0||(month===0&&today.getDate()<birth.getDate()))age--;
+
+if(age<13){
+message.className="message error";
+message.textContent="You do not meet the minimum publisher eligibility age.";
+return;
+}
+
+if(password!==confirm){
+message.className="message error";
+message.textContent="Your passwords do not match.";
+return;
+}
+
+if(password.length<12){
+message.className="message error";
+message.textContent="Your password must contain at least 12 characters.";
+return;
+}
+
+message.className="message error";
+message.textContent="The registration form has passed its basic checks. Account creation requires secure server-side registration, age verification and any required guardian consent.";
+});
+</script>
+</body>
+</html>
