@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b42">
+<title>Publisher Sign In | HAB STORE</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #17243a;
+  min-height: 100vh;
+}
+
+header {
+  background: #071b42;
+  color: white;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.logo span {
+  color: #6ba8ff;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.container {
+  width: 92%;
+  max-width: 460px;
+  margin: 55px auto;
+}
+
+.panel {
+  background: white;
+  padding: 30px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(7,27,66,.04);
+}
+
+h1 {
+  font-size: 27px;
+  margin-bottom: 9px;
+}
+
+.intro {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 27px;
+}
+
+.group {
+  margin-bottom: 19px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+  color: #17243a;
+}
+
+input:focus {
+  outline: 2px solid #a9c9ff;
+  border-color: #1769e0;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 75px;
+}
+
+.show-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #1769e0;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.forgot {
+  display: block;
+  text-align: right;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+a {
+  color: #1769e0;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.submit {
+  width: 100%;
+  padding: 14px;
+  background: #1769e0;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.submit:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.message {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 16px;
+}
+
+.error {
+  color: #c0392b;
+}
+
+.success {
+  color: #168653;
+}
+
+.register {
+  text-align: center;
+  margin-top: 23px;
+  font-size: 14px;
+}
+
+.security {
+  background: #f0f5ff;
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #53647a;
+  line-height: 1.6;
+  margin-top: 22px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #718096;
+  font-size: 12px;
+}
+
+@media(max-width:450px) {
+  .panel {
+    padding: 22px;
+  }
+
+  .container {
+    margin-top: 35px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">HAB <span>STORE</span></div>
+  <a href="index.html">Publisher Home</a>
+</header>
+
+<main class="container">
+
+<section class="panel">
+
+<h1>Welcome back</h1>
+
+<p class="intro">
+Sign in to your HAB STORE Publisher Account to manage your applications.
+</p>
+
+<form id="loginForm">
+
+<div class="group">
+<label for="email">Email address</label>
+<input
+  type="email"
+  id="email"
+  autocomplete="username"
+  placeholder="Enter your registered email"
+  required
+>
+</div>
+
+<div class="group">
+
+<label for="password">Password</label>
+
+<div class="password-wrap">
+
+<input
+  type="password"
+  id="password"
+  autocomplete="current-password"
+  placeholder="Enter your password"
+  required
+>
+
+<button
+  type="button"
+  class="show-password"
+  id="togglePassword"
+>
+Show
+</button>
+
+</div>
+
+<a class="forgot" href="forgot-password.html">
+Forgot password?
+</a>
+
+</div>
+
+<button type="submit" class="submit" id="loginButton">
+Sign In
+</button>
+
+<div
+  class="message"
+  id="message"
+  aria-live="polite"
+></div>
+
+</form>
+
+<div class="register">
+Don't have a publisher account?
+<a href="register.html">Create an account</a>
+</div>
+
+<div class="security">
+Your publisher account and application information must be accessed through a secure authenticated connection.
+</div>
+
+</section>
+
+</main>
+
+<footer>
+© HAB STORE. All rights reserved.
+</footer>
+
+<script>
+
+const form = document.getElementById("loginForm");
+const password = document.getElementById("password");
+const toggle = document.getElementById("togglePassword");
+const message = document.getElementById("message");
+
+toggle.addEventListener("click", function() {
+
+  const hidden = password.type === "password";
+
+  password.type = hidden ? "text" : "password";
+
+  toggle.textContent = hidden ? "Hide" : "Show";
+
+});
+
+form.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const enteredPassword = password.value;
+
+  if (!email || !enteredPassword) {
+    message.className = "message error";
+    message.textContent = "Enter your email address and password.";
+    return;
+  }
+
+  message.className = "message error";
+
+  message.textContent =
+    "Sign-in requires secure server authentication. Your account has not been accessed.";
+
+});
+
+</script>
+
+</body>
+</html>
