@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b42">
+  <title>Help & Support | HAB STORE</title>
+
+  <style>
+    :root {
+      --navy: #071b42;
+      --blue: #1769e0;
+      --light: #f3f6fb;
+      --text: #263449;
+      --muted: #64748b;
+      --border: #dce4f0;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--light);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .brand {
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      color: #d6e4ff;
+      font-size: 14px;
+    }
+
+    .container {
+      width: calc(100% - 32px);
+      max-width: 1000px;
+      margin: 30px auto;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .intro h1 {
+      color: var(--navy);
+      font-size: 30px;
+      margin: 0 0 8px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 35px;
+    }
+
+    .category {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .category .symbol {
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .category h3 {
+      margin: 0 0 7px;
+      color: var(--navy);
+      font-size: 16px;
+    }
+
+    .category p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section-title {
+      color: var(--navy);
+      font-size: 23px;
+      margin-bottom: 16px;
+    }
+
+    .faq {
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    summary {
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    details p, details ul {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 12px 0 0;
+    }
+
+    details ul {
+      padding-left: 20px;
+    }
+
+    details li {
+      margin-bottom: 6px;
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .link-card {
+      display: block;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 17px;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .link-card:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .contact {
+      margin-top: 35px;
+      padding: 25px;
+      background: var(--navy);
+      color: white;
+      border-radius: 13px;
+      text-align: center;
+    }
+
+    .contact h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+
+    .contact p {
+      color: #d6e4ff;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    footer {
+      padding: 25px 15px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    footer a {
+      color: var(--blue);
+      text-decoration: none;
+      margin: 0 7px;
+    }
+
+    @media (max-width: 650px) {
+      .categories {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .links {
+        grid-template-columns: 1fr;
+      }
+
+      .intro h1 {
+        font-size: 25px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .categories {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">HAB STORE</div>
+  <p>Your world of apps</p>
+</header>
+
+<main class="container">
+
+  <section class="intro">
+    <h1>Help & Support Centre</h1>
+    <p>
+      Find answers and guidance for using HAB STORE.
+    </p>
+  </section>
+
+  <section class="categories">
+
+    <div class="category">
+      <div class="symbol">👤</div>
+      <h3>Account Help</h3>
+      <p>Registration, login, verification and password recovery.</p>
+    </div>
+
+    <div class="category">
+      <div class="symbol">📦</div>
+      <h3>App Publishing</h3>
+      <p>Application submissions, uploads and publishing requirements.</p>
+    </div>
+
+    <div class="category">
+      <div class="symbol">💳</div>
+      <h3>Subscriptions</h3>
+      <p>Publisher plans, payments and subscription questions.</p>
+    </div>
+
+    <div class="category">
+      <div class="symbol">🔒</div>
+      <h3>Security</h3>
+      <p>Account protection, suspicious activity and security reports.</p>
+    </div>
+
+    <div class="category">
+      <div class="symbol">⭐</div>
+      <h3>Reviews</h3>
+      <p>Ratings, reviews and publisher responses.</p>
+    </div>
+
+    <div class="category">
+      <div class="symbol">📱</div>
+      <h3>Downloads</h3>
+      <p>Finding applications, downloading and receiving updates.</p>
+    </div>
+
+  </section>
+
+  <section>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="faq">
+
+      <details>
+        <summary>How do I create a HAB STORE account?</summary>
+        <p>
+          Open the registration page, provide the requested
+          information and complete the required verification
+          steps. Follow any applicable age and guardian
+          authorization requirements.
+        </p>
+      </details>
+
+      <details>
+        <summary>What should I do if I forget my password?</summary>
+        <p>
+          Open the Forgot Password page, follow the instructions
+          and use the password-reset link sent through the
+          account verification process.
+        </p>
+      </details>
+
+      <details>
+        <summary>Why do I need to verify my email address?</summary>
+        <p>
+          Email verification helps confirm access to your
+          email address and protect your account.
+        </p>
+      </details>
+
+      <details>
+        <summary>How much does a publisher subscription cost?</summary>
+        <p>
+          The available plans are:
+        </p>
+        <ul>
+          <li>$10 for one year.</li>
+          <li>$10 per year for multiple years paid upfront.</li>
+          <li>$1,000 for lifetime publisher access.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Do users pay to download applications?</summary>
+        <p>
+          HAB STORE user downloads are free. Publisher
+          subscriptions are separate from user downloads.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can I submit an APK or an AAB file?</summary>
+        <p>
+          The publisher submission process supports APK and
+          Android App Bundle (AAB) formats. Only one format
+          is selected for an individual submission.
+        </p>
+      </details>
+
+      <details>
+        <summary>Why was my application rejected?</summary>
+        <p>
+          An application may be rejected for technical,
+          security, content, ownership or policy reasons.
+          Publishers should review the decision explanation
+          and address the identified issues.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can I submit an application again after rejection?</summary>
+        <p>
+          Publishers may correct identified problems and
+          follow the applicable resubmission process.
+        </p>
+      </details>
+
+      <details>
+        <summary>What should I do if I notice a suspicious application?</summary>
+        <p>
+          Use the application's reporting feature where
+          available. Include an accurate explanation of
+          the concern so it can be assessed.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can I delete my account?</summary>
+        <p>
+          Account closure and eligible personal data deletion
+          requests are subject to the applicable account
+          and data-retention requirements.
+        </p>
+      </details>
+
+      <details>
+        <summary>What happens if my publisher subscription expires?</summary>
+        <p>
+          Publishing access is subject to the subscription
+          status and applicable subscription rules. Existing
+          published applications are handled according to
+          the platform's app lifecycle policies.
+        </p>
+      </details>
+
+      <details>
+        <summary>How can I protect my account?</summary>
+        <p>
+          Use a strong, unique password, protect your
+          verification codes and never share your login
+          credentials with another person.
+        </p>
+      </details>
+
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title" style="margin-top:35px;">
+      Useful Pages
+    </h2>
+
+    <div class="links">
+      <a class="link-card" href="register.html">
+        Create Publisher Account →
+      </a>
+
+      <a class="link-card" href="login.html">
+        Publisher Login →
+      </a>
+
+      <a class="link-card" href="forgot-password.html">
+        Password Recovery →
+      </a>
+
+      <a class="link-card" href="dashboard.html">
+        Publisher Dashboard →
+      </a>
+
+      <a class="link-card" href="terms.html">
+        Terms and Conditions →
+      </a>
+
+      <a class="link-card" href="privacy.html">
+        Privacy Policy →
+      </a>
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2>Need Additional Assistance?</h2>
+    <p>
+      Use the official HAB STORE support channel for
+      account, publishing, payment or security enquiries.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  © 2027 HAB STORE. All rights reserved.
+  <p>
+    <a href="index.html">Home</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+  </p>
+</footer>
+
+</body>
+</html>
